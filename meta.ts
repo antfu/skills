@@ -21,6 +21,7 @@ export const manual = [
   'antfu-create-pr',
   'antfu-issue-triage',
   'antfu-query',
+  'antfu-review',
   'antfu-simplify',
   'antfu-upgrade-deps',
 ]
