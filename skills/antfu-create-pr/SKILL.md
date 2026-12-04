@@ -3,7 +3,7 @@ name: antfu-create-pr
 description: Create a reviewable GitHub pull request from the current branch with a Conventional Commits title, a concise evidence-based body, and before/after screenshots for UI changes. Use when asked to open, create, publish, or prepare a PR.
 metadata:
   author: Anthony Fu
-  version: "2026.11.16"
+  version: "2026.12.04"
 ---
 
 # Create Pull Request
@@ -99,7 +99,7 @@ Do not stop at `gh pr create`. Get the PR to a mergeable, green state.
 2. **CI.** Find the run for the pushed head (`gh run list --branch <head> --limit 1`), then `gh run watch <run-id> --exit-status`. If no run starts (workflows need approval or none apply), say so in the final report.
 3. **Failures.** On a failed run, read the failing logs (`gh run view <run-id> --log-failed`), reproduce locally with the same command, fix the root cause, and push a follow-up commit (Conventional Commits, e.g. `fix(scope): ...`). Do not amend or force-push commits already pushed. Then watch the new run.
 4. **Stop conditions.** Repeat for at most 3 fix rounds. Stop and report if the failure is flaky or unrelated to the diff (rerun once with `gh run rerun --failed`), needs secrets or access you do not have, or the fix would change the PR's scope. Never disable, skip, or weaken tests or lint rules just to get green.
-5. **Review comments.** Fix each confirmed issue with a follow-up commit, run focused checks, push, reply with evidence, and resolve the thread.
+5. **Review comments.** Fix each confirmed issue with a follow-up commit, run focused checks, push, reply with evidence (start the comment with a separate first line ``🤖 *by agent on behalf of `@<username>`:*`` and a blank line, using `gh api user --jq .login` and keeping backticks so it does not ping the user), and resolve the thread.
 6. Update the `Verification` section if follow-up commits change what was verified.
 
 ## Credits
