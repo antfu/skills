@@ -19,6 +19,7 @@ export const sources = {
 export const manual = [
   'antfu',
   'antfu-create-pr',
+  'antfu-dispatcher',
   'antfu-issue-triage',
   'antfu-query',
   'antfu-review',
