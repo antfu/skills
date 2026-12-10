@@ -94,10 +94,7 @@ Also: `sendError` → `throw createError`/`HTTPError`; `sendNoContent` → `retu
 
 `event.web` → `event.req` (a web `Request`). `event.node.{req,res}` only exists on Node.
 
-```diff
-- const body = await readBody(event)
-+ const body = await event.req.json()   // or .text() / .formData(); event.req.body for the stream
-```
+`readBody(event)` from `nitro/h3` still works. Native methods are also valid: `event.req.json()`, `.text()`, `.formData()`, and `event.req.body` for the stream. Read the body only once.
 
 ### Headers (always plain strings)
 
@@ -152,7 +149,7 @@ If you accessed `useNitroApp().hooks` outside a plugin it may be undefined — u
 - Replace `nitropack` with `nitro` and split imports into `nitro/*` subpaths.
 - **Auto-imports are gone** — import everything explicitly; set `serverDir` or nothing is scanned.
 - `useStorage`→`useKV` (`nitro/kv`), `storage`→`kv`, `devStorage`→`$development.kv`.
-- Handlers **return**/**throw**; use `event.req.json()` and web `Headers` (no `send*`/`readBody`/`getHeader`).
+- Handlers **return**/**throw**; read the body with `readBody` from `nitro/h3` or `event.req.json()`, and use web `Headers` instead of `getHeader` / `setHeader` / `send*`.
 - Use `HTTPError` instead of `createError`; `definePlugin`/`defineHandler`/`defineConfig`/`defineErrorHandler` instead of v2 names.
 - Cloudflare bindings moved to `event.req.runtime.cloudflare.env`.
 - Many presets were renamed/removed — update `preset` accordingly.
