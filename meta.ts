@@ -22,6 +22,7 @@ export const manual = [
   'antfu-dispatcher',
   'antfu-issue-triage',
   'antfu-query',
+  'antfu-repo-security',
   'antfu-review',
   'antfu-simplify',
   'antfu-upgrade-deps',
