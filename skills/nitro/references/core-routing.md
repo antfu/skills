@@ -31,7 +31,15 @@ event.context        // mutable per-request context (params, custom data)
 event.context.params // route params
 ```
 
-Read the body with native `Request` methods (H3 v2 dropped `readBody`):
+`readBody` from `nitro/h3` is still available:
+
+```ts
+import { readBody } from "nitro/h3";
+
+const body = await readBody(event);
+```
+
+Native `Request` methods are another option. Read the body only once:
 
 ```ts
 const json = await event.req.json();
@@ -200,7 +208,7 @@ routeRules: {
 ## Key Points
 
 - Handlers **return** the body or **throw**; H3 v1 `send*` helpers are gone.
-- Use `event.req.json()/text()/formData()` instead of v2 `readBody`.
+- Read the body with `readBody` from `nitro/h3`, or with `event.req.json()` / `text()` / `formData()`. Read it only once.
 - Params live on `event.context.params` (unnamed catch-all on `params._`).
 - Each route handler is a separate code-split chunk (set `inlineDynamicImports: true` to bundle into one file).
 - Route rules wrap matching handlers in caching, proxying, redirects, and CORS without handler code — auth goes in middleware.
